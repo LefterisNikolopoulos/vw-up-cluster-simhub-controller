@@ -55,9 +55,9 @@ To stream telemetry from SimHub to the controller:
 ## 🐍 Calibration & Testing Utilities (Python)
 
 The repository includes several Python scripts to assist in calibration and offline testing (located in the root directory):
-*   `send_rpm_speed.py` - Simulates a running game by sending live RPM/Speed sweeps over the serial port.
-*   `speed_calibration.py` / `rpm_calibration.py` - Custom scripts to calibrate the gauge needle step sizes against CAN-bus values.
-*   `monitor_can.py` - Listens to serial logs to debug CAN packet transmissions.
+*   `telemetry_test_sender.py` - Simulates a running game by sending live RPM/Speed sweeps over the serial port.
+*   `calibrate_speed.py` / `calibrate_rpm.py` - Custom scripts to calibrate the gauge needle step sizes against CAN-bus values.
+*   `monitor_serial_can.py` - Listens to serial logs to debug CAN packet transmissions.
 
 *Install dependencies with: `pip install -r requirements.txt` before running the utilities.*
 
