@@ -4,6 +4,12 @@ An embedded electronics and software solution designed to interface a physical *
 
 Using an **Arduino Mega 2560** (or Arduino Micro) and an **MCP2515 CAN bus controller**, the system translates live telemetry data from PC games (via **SimHub**) into raw CAN-bus packets. This drives the physical cluster dials (Speed, RPM, Fuel) and warning indicators (Brakes, Headlights, Seatbelts, Turn Signals, and Doors) in real-time.
 
+## 🎬 Demonstration
+
+https://github.com/user-attachments/assets/de4cdfb1-434f-4d9f-bc98-b80df7c0500f
+
+*(You can see a video demo showing the cluster in action by playing the embedded video in the repository files or on the GitHub project page).*
+
 ---
 
 ## 🛠️ Technical Features & Implementation
