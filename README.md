@@ -6,7 +6,9 @@ Using an **Arduino Mega 2560** (or Arduino Micro) and an **MCP2515 CAN bus contr
 
 ## 🎬 Demonstration
 
-https://github.com/user-attachments/assets/de4cdfb1-434f-4d9f-bc98-b80df7c0500f
+https://github.com/user-attachments/assets/1cb636fa-9b45-4cf3-ab93-cc8faf5a7adb
+
+
 
 *(You can see a video demo showing the cluster in action by playing the embedded video in the repository files or on the GitHub project page).*
 
