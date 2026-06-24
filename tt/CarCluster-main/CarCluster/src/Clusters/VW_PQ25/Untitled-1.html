@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Venus OS - Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --venus-blue: #8DC63F;
+            --background-black: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Hide scrollbars globally */
+        *::-webkit-scrollbar {
+            display: none;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        * {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #333333;
+            color: #ffffff;
+            height: 100vh;
+            width: 100vw;
+            font-size: 20.8px;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        /* Hide scrollbars for Chromium/Chrome/Safari */
+        body::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        /* Hide scrollbars for Firefox */
+        body {
+            scrollbar-width: none;
+        }
+
+        /* Hide scrollbars for IE/Edge */
+        body {
+            -ms-overflow-style: none;
+        }
+
+        html {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        .venus-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            background: #333333;
+            overflow: hidden;
+            position: fixed;
+            padding-top: 6px;
+            margin: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .venus-header {
+            background: #ffffff;
+            padding: 9px 10px 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pleione-logo {
+            height: 65px;
+            width: auto;
+            max-width: 182px;
+            object-fit: contain;
+            margin-right: 10px;
+        }
+
+        .system-time {
+            font-size: 23px;
+            font-weight: 300;
+            color: #333333;
+            flex: 1;
+            text-align: center;
+            margin-left: 520px;
+        }
+
+        .venus-layout {
+            position: relative;
+            display: grid;
+            grid-template-columns: 0.85fr 2.6fr 0.85fr;
+            grid-template-rows: 232.5px 232.5px;
+            gap: 12.5px;
+            padding: 0px;
+            /* Removed top padding completely */
+            margin: 0;
+            margin-top: 5px;
+            margin-right: 5px;
+            box-sizing: border-box;
+        }
+
+        .venus-panel {
+            background: linear-gradient(135deg, #8b8b8b 0%, #7e7e7e 100%);
+            border: 3px solid #8DC63F;
+            border-radius: 6px;
+            padding: 8px;
+            margin: 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(141, 198, 63, 0.2);
+            height: 100%;
+        }
+
+        .grid-panel {
+            grid-column: 1;
+            grid-row: 1;
+            padding: 5px;
+        }
+
+        .pv-panel {
+            grid-column: 1;
+            grid-row: 2;
+            padding: 5px;
+        }
+
+        .inverter-panel {
+            grid-column: 2;
+            grid-row: 1;
+            padding: 0;
+        }
+
+        .ac-loads-panel {
+            grid-column: 3;
+            grid-row: 1 / 3;
+            padding: 5px;
+            padding-right: 15px;
+        }
+
+        .battery-panel {
+            grid-column: 2;
+            grid-row: 2;
+            padding: 5px;
+        }
+
+        .battery-panel .panel-header {
+            margin-bottom: 2px;
+            justify-content: space-between;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .grid-panel .panel-header {
+            margin-bottom: 4px;
+        }
+
+        .inverter-panel .panel-header {
+            padding: 8px 8px 0 8px;
+            margin-bottom: 5px;
+        }
+
+        .panel-title {
+            font-size: 21px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .grid-panel .panel-title {
+            font-size: 21px;
+        }
+
+        .power-display {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            justify-content: flex-start;
+            margin: 10px 0;
+        }
+
+        .power-value {
+            font-size: 47px;
+            font-weight: 300;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .power-unit {
+            font-size: 23px;
+            font-weight: 300;
+            color: #ffffff;
+        }
+
+        .ac-loads-panel .power-display {
+            flex-direction: column;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+
+        .grid-panel .power-display {
+            flex-direction: column;
+            align-items: flex-start;
+            margin: 8px 0 !important;
+        }
+
+        .ac-loads-panel .power-value {
+            font-size: 59px;
+            font-weight: 200;
+            word-wrap: break-word;
+            max-width: 100%;
+            line-height: 1.1;
+        }
+
+        .ac-loads-panel .power-value.disconnected {
+            font-size: 22px;
+            white-space: nowrap;
+            margin-top: 20px;
+        }
+
+        .grid-panel .power-value {
+            font-size: 59px !important;
+            font-weight: 200;
+        }
+
+        .grid-panel .power-value.disconnected {
+            font-size: 22px !important;
+            white-space: nowrap;
+            margin-top: 26px;
+        }
+
+        .pv-panel .power-value.disconnected {
+            font-size: 22px !important;
+            white-space: nowrap;
+            margin-top: 26px;
+        }
+
+        .ac-loads-panel .power-unit {
+            font-size: 31px;
+            margin-top: -7px;
+        }
+
+        .grid-panel .power-unit {
+            font-size: 31px !important;
+            margin-top: -7px !important;
+        }
+
+        .inverter-status {
+            text-align: center;
+            margin: 20px 0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .power-chart {
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 20px 16px 10px 16px;
+            gap: 21px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .stat-row.current {
+            border-left-color: #FF9800;
+        }
+
+        .stat-row.average {
+            border-left-color: #2196F3;
+        }
+
+        .stat-row.maximum {
+            border-left-color: #F44336;
+        }
+
+        .stat-label {
+            font-size: 21px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .stat-unit {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            margin-left: 5px;
+        }
+
+        .status-text {
+            font-size: 34px;
+            font-weight: 300;
+            color: #ffffff;
+        }
+
+        .battery-soc {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .battery-level-bar {
+            width: 100%;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .battery-level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8DC63F 0%, #7BC62D 100%);
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+
+        .battery-level-fill.low {
+            background: linear-gradient(90deg, #FF9800 0%, #F57C00 100%);
+        }
+
+        .battery-level-fill.critical {
+            background: linear-gradient(90deg, #F44336 0%, #D32F2F 100%);
+        }
+
+        .soc-value {
+            font-size: 31px;
+            font-weight: 300;
+            color: #ffffff;
+        }
+
+        .battery-status {
+            text-align: right;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .battery-status .status-text {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .battery-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 3px;
+            border-top: 2px solid rgba(141, 198, 63, 0.8);
+        }
+
+        .battery-extra-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 3px;
+            border-top: 2px solid rgba(141, 198, 63, 0.8);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-direction: row;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .detail-unit {
+            font-size: 16px;
+            font-weight: 300;
+            color: #ffffff;
+            margin-left: 5px;
+        }
+
+        /* Mobile responsiveness - optimized for all mobile devices */
+        @media (max-width: 768px) {
+            .venus-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(5, 1fr);
+                gap: 6px;
+                padding: 0 6px 6px 6px;
+            }
+
+            .grid-panel {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .pv-panel {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .inverter-panel {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .battery-panel {
+                grid-column: 1;
+                grid-row: 4;
+            }
+
+            .ac-loads-panel {
+                grid-column: 1;
+                grid-row: 5;
+            }
+
+            .pleione-logo {
+                height: 40px;
+                max-width: 100px;
+            }
+
+            .system-time {
+                font-size: 14px;
+                margin-left: 10px;
+            }
+
+            .venus-header {
+                padding: 2px 6px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .header-left {
+                order: 1;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .system-time {
+                order: 2;
+                flex: 1;
+                text-align: center;
+                margin-left: 0;
+                font-size: 12px;
+            }
+
+            .venus-header>div:last-child {
+                order: 3;
+                display: flex;
+                gap: 8px;
+                flex-shrink: 0;
+            }
+
+            .panel-title {
+                font-size: 14px;
+            }
+
+            .power-value {
+                font-size: 28px;
+            }
+
+            .power-unit {
+                font-size: 14px;
+            }
+
+            .ac-loads-panel .power-value,
+            .grid-panel .power-value {
+                font-size: 35px;
+            }
+
+            .pv-panel .power-value {
+                font-size: 35px;
+            }
+
+            .ac-loads-panel .power-unit,
+            .grid-panel .power-unit {
+                font-size: 18px;
+            }
+
+            .stat-label {
+                font-size: 14px;
+            }
+
+            .stat-value {
+                font-size: 18px;
+            }
+
+            .stat-unit {
+                font-size: 12px;
+            }
+
+            .status-text {
+                font-size: 20px;
+            }
+
+            .soc-value {
+                font-size: 20px;
+            }
+
+            .battery-status .status-text {
+                font-size: 9px;
+            }
+
+            .detail-value {
+                font-size: 12px;
+            }
+
+            .detail-unit {
+                font-size: 10px;
+            }
+
+            .stats-container {
+                padding: 12px 10px 6px 10px;
+                gap: 14px;
+            }
+
+            .stat-row {
+                padding: 6px 10px;
+            }
+
+            /* Mobile button optimizations - smaller buttons for mobile only */
+            .alerts-button,
+            .restart-button {
+                padding: 4px 8px;
+                font-size: 12px;
+                min-width: 55px;
+                white-space: nowrap;
+                height: 32px;
+                line-height: 1;
+            }
+
+            .alerts-button {
+                margin-right: 6px;
+            }
+
+            .restart-button {
+                margin-right: 0;
+            }
+
+            /* Mobile modal optimizations */
+            .alert-modal-content {
+                width: 95%;
+                max-width: none;
+                margin: 10px;
+                max-height: 90vh;
+            }
+
+            .alert-table th,
+            .alert-table td {
+                padding: 8px 6px;
+                font-size: 14px;
+            }
+
+            .alert-modal-title {
+                font-size: 20px;
+            }
+
+            .alert-modal-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .alert-read-btn,
+            .alert-close-btn {
+                width: 100%;
+                padding: 8px;
+                font-size: 12px;
+                height: 36px;
+            }
+
+            /* Restart modal mobile optimization - smaller buttons */
+            #restartModal .alert-modal-content {
+                width: 90%;
+                max-width: 350px;
+            }
+
+            #restartModal .alert-modal-title {
+                font-size: 18px;
+            }
+
+            #restartModal span {
+                font-size: 16px;
+            }
+
+            #restartModal .alert-modal-buttons {
+                flex-direction: row;
+                gap: 12px;
+            }
+
+            #restartCancelBtn,
+            #restartOkBtn {
+                flex: 1;
+                min-width: 70px;
+                padding: 8px 6px;
+                font-size: 12px;
+                height: 36px;
+            }
+        }
+
+        /* Extra small screens - phones */
+        @media (max-width: 480px) {
+            .venus-layout {
+                gap: 4px;
+                padding: 0 4px 4px 4px;
+            }
+
+            .system-time {
+                font-size: 11px;
+            }
+
+            .pleione-logo {
+                height: 35px;
+                max-width: 80px;
+            }
+
+            .venus-header {
+                padding: 2px 4px;
+            }
+
+            .panel-title {
+                font-size: 12px;
+            }
+
+            .power-value {
+                font-size: 24px;
+            }
+
+            .power-unit {
+                font-size: 12px;
+            }
+
+            .ac-loads-panel .power-value,
+            .grid-panel .power-value {
+                font-size: 28px;
+            }
+
+            .pv-panel .power-value {
+                font-size: 28px;
+            }
+
+            .ac-loads-panel .power-unit,
+            .grid-panel .power-unit {
+                font-size: 15px;
+            }
+
+            .stat-value {
+                font-size: 16px;
+            }
+
+            .status-text {
+                font-size: 18px;
+            }
+
+            .soc-value {
+                font-size: 18px;
+            }
+
+            .stats-container {
+                padding: 10px 8px 5px 8px;
+                gap: 12px;
+            }
+
+            .stat-row {
+                padding: 5px 8px;
+            }
+
+            /* Extra small button adjustments - even smaller for phones */
+            .alerts-button,
+            .restart-button {
+                padding: 3px 6px;
+                font-size: 11px;
+                min-width: 50px;
+                height: 28px;
+            }
+
+            /* Extra small modal adjustments */
+            .alert-modal-content {
+                width: 98%;
+                margin: 5px;
+                padding: 12px;
+            }
+
+            .alert-table th,
+            .alert-table td {
+                padding: 6px 4px;
+                font-size: 13px;
+            }
+
+            .alert-modal-title {
+                font-size: 18px;
+            }
+        }
+
+        /* Large mobile devices - landscape orientation */
+        @media (max-width: 896px) and (max-height: 500px) {
+            .venus-layout {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr 1fr;
+                gap: 8px;
+                padding: 0 8px 8px 8px;
+            }
+
+            .grid-panel {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .inverter-panel {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            .battery-panel {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .ac-loads-panel {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .pv-panel {
+                grid-column: 1;
+                grid-row: 3;
+            }
+
+            .venus-header {
+                padding: 4px 8px;
+            }
+
+            .system-time {
+                font-size: 13px;
+            }
+        }
+
+        /* Button styles */
+        .refresh-button {
+            background-color: #8DC63F;
+            color: #111111;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 13px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: background-color 0.3s;
+            display: block;
+            margin-right: 15px;
+        }
+
+        .refresh-button:hover {
+            background-color: #7BC62D;
+        }
+
+
+        .alerts-button {
+            background-color: #FFD700;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 13px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 1000;
+            display: block;
+            margin-right: 30px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .restart-button {
+            background-color: #8DC63F;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 13px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 1000;
+            display: block;
+            margin-right: 30px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .alerts-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            background: #d60000;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 20px;
+            box-shadow: 0 2px 8px rgba(214, 0, 0, 0.15);
+            animation: alertsBounce 0.7s infinite alternate;
+        }
+
+        @keyframes alertsBounce {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.25);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+
+        /* Alert Modal */
+        .alert-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Transparent overlay so the main UI remains visible */
+            background: rgba(0, 0, 0, 0);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            pointer-events: auto;
+            /* keep capturing clicks so close-on-backdrop still works */
+        }
+
+        .alert-modal.show {
+            display: flex;
+        }
+
+        .alert-modal-content {
+            background: #4a4a4a;
+            /* gray background like the table */
+            padding: 16px;
+            /* less padding; the wrapper will define spacing */
+            border-radius: 12px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: none;
+            border: none;
+            backdrop-filter: none;
+        }
+
+        /* The visible card behind the table */
+        .alert-table-wrapper {
+            background: #4a4a4a;
+            /* gray background requested */
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .alert-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #8DC63F;
+            padding-bottom: 15px;
+            background: #4a4a4a;
+            padding: 15px 20px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .alert-modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .alert-read-btn {
+            background: #8DC63F;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .alert-read-btn:hover {
+            background: #7BC62D;
+        }
+
+        .alert-modal-title {
+            color: #8DC63F;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .alert-close-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .alert-close-btn:hover {
+            background: #cc0000;
+        }
+
+        .alert-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .alert-table th {
+            background: #8DC63F;
+            color: #333;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .alert-table td {
+            padding: 12px;
+            border-bottom: 1px solid #444;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .alert-table tr:hover {
+            background: #555;
+        }
+
+        .alert-delete-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .alert-delete-btn:hover {
+            background: #cc0000;
+        }
+
+        .alert-no-data {
+            text-align: center;
+            padding: 40px;
+            color: #8DC63F;
+            font-size: 18px;
+        }
+
+        /* Prevent touch zoom and gestures */
+        html,
+        body {
+            touch-action: manipulation;
+            -ms-touch-action: manipulation;
+        }
+
+        /* Prevent iOS auto-zoom on inputs */
+        button,
+        input,
+        select,
+        /*
+        textarea {
+            font-size: 16px;
+        }
+        */
+    </style>
+
+<body>
+    <div class="venus-container">
+        <header class="venus-header">
+            <div class="header-left">
+                <img src="/node-red-static/logo.png" alt="Pleione Energy Logo" class="pleione-logo" style="cursor:pointer;" onclick="location.reload()">
+            </div>
+            <div style="display: flex; align-items: center;">
+                <button class="alerts-button" id="alertsButton" onclick="openAlertsModal()">Alerts</button>
+                <button class="restart-button" id="restartButton" type="button" onclick="window.restartSystem();">Restart</button>
+            </div>
+        </header>
+
+        <main class="venus-layout">
+            <div class="venus-panel grid-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Grid</h3>
+                </div>
+                <div class="power-display">
+                    <span class="power-value" id="gridPower">--</span>
+                    <span class="power-unit">W</span>
+                </div>
+            </div>
+
+            <div class="venus-panel pv-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">PV</h3>
+                </div>
+                <div class="power-display">
+                    <span class="power-value" id="pvPower">--</span>
+                    <span class="power-unit">W</span>
+                </div>
+            </div>
+
+            <div class="venus-panel inverter-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Consumption Statistics</h3>
+                </div>
+                <div class="power-chart">
+                    <div class="stats-container">
+                        <div class="stat-row average">
+                            <span class="stat-label">Average:</span>
+                            <span>
+                                <span class="stat-value" id="statAverage">--</span>
+                            <span class="stat-unit">W</span>
+                            </span>
+                        </div>
+                        <div class="stat-row maximum">
+                            <span class="stat-label">Maximum:</span>
+                            <span>
+                                <span class="stat-value" id="statMaximum">--</span>
+                            <span class="stat-unit">W</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="venus-panel ac-loads-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">AC Loads</h3>
+                </div>
+                <div class="power-display">
+                    <span class="power-value" id="acLoadsPower">--</span>
+                    <span class="power-unit">W</span>
+                </div>
+            </div>
+
+            <div class="venus-panel battery-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Battery</h3>
+                    <div class="battery-status">
+                        <span class="status-text" id="batteryStatusText">--</span>
+                    </div>
+                </div>
+                <div class="battery-soc">
+                    <span class="soc-value" id="batterySoc">--%</span>
+                </div>
+                <div class="battery-details">
+                    <span class="detail-item">
+                        <span class="detail-value" id="batteryVoltage">--</span>
+                    <span class="detail-unit">V</span>
+                    </span>
+                    <span class="detail-item">
+                        <span class="detail-value" id="batteryCurrent">--</span>
+                    <span class="detail-unit">A</span>
+                    </span>
+                    <span class="detail-item">
+                        <span class="detail-value" id="batteryPower">--</span>
+                    <span class="detail-unit">W</span>
+                    </span>
+                </div>
+                <div class="battery-extra-info">
+                    <span class="detail-item">
+                        <span class="detail-unit">SoH:</span>
+                    <span class="detail-value" id="batterySoH">--</span>
+                    <span class="detail-unit">%</span>
+                    </span>
+                    <span class="detail-item">
+                        <span class="detail-unit">Temp:</span>
+                    <span class="detail-value" id="batteryTemp">--</span>
+                    <span class="detail-unit">°C</span>
+                    </span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function() {
+            // Avoid redeclaration errors in Node-RED
+            if (window.venusSimple) {
+                return;
+            }
+
+            class VenusSimple {
+            constructor() {
+                this.data = {
+                    "Grid Power": null,
+                    "AC Loads": null,
+                    "Battery Voltage": null,
+                    "Battery Current": null,
+                    "Battery Power": null,
+                    "SoC": null,
+                    "SoH": null,
+                    "Temp": null,
+                    "PV": null
+                };
+                
+                // Statistics tracking for AC Loads
+                this.stats = {
+                    sum: 0,
+                    count: 0,
+                    max: 0,
+                    lastReset: new Date().toDateString()
+                };
+                
+                // Chart data - daily view with 30-minute data accumulation
+                this.chartData = {
+                    currentDate: (new Date()).toDateString(),
+                    hourlyData: new Array(48).fill(0), // 48 slots for 30-minute intervals
+                    hourlyCount: new Array(48).fill(0),
+                    timestamps: []
+                };
+                
+                this.canvas = null;
+                this.ctx = null;
+                this.tooltip = {
+                    visible: false,
+                    x: 0,
+                    y: 0,
+                    value: 0,
+                    time: ''
+                };
+                this.lastChartUpdate = 0; // Timestamp of last chart update
+                this.chartUpdateInterval = 300000; // 5 minutes between chart updates for daily view
+                
+                // ULTIMATE Context Handler - Smart filtering for Venus OS data
+                // CONFIG
+                this.POWER_CHANGE_THRESHOLD = 0.1; // W threshold for power values (was 1)
+                this.VOLTAGE_CHANGE_THRESHOLD = 0.01; // V threshold for voltage (was 0.1)
+                this.CURRENT_CHANGE_THRESHOLD = 0.001; // A threshold for current (was 0.1)
+                this.PERCENTAGE_CHANGE_THRESHOLD = 0.1; // % threshold for SoC/SoH (was 1)
+                this.TEMP_CHANGE_THRESHOLD = 0.01; // °C threshold for temperature (was 0.5)
+                this.ACCUMULATION_TIMEOUT = 50; // ΥΠΕΡ-ΓΡΗΓΟΡΟ: 50ms για άμεση απόκριση
+                
+                // Accumulation buffers
+                this.dataAccumulator = {};
+                this.accumulationTimeout = null;
+                
+                // Last saved values for comparison
+                this.lastSavedValues = {};
+                
+                // Context state management
+                this.contextState = {
+                    dataLoaded: false,
+                    lastSaveTime: 0,
+                    pendingSave: false,
+                    isLoadingFromContext: false,
+                    loadRequested: false
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                // Wait for DOM to be ready
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => {
+                        this.finishInit();
+                    });
+                } else {
+                    this.finishInit();
+                }
+            }
+            
+            finishInit() {
+                // ΕΝΗΜΕΡΩΣΗ UI ΑΜΕΣΑ ΜΕ ΤΑ ΤΕΛΕΥΤΑΙΑ ΑΠΟΘΗΚΕΥΜΕΝΑ ΔΕΔΟΜΕΝΑ
+                this.updateDisplay();
+            }
+            
+            requestContextData() {
+                // Ελέγχουμε μόνο το loadRequested
+                if (this.contextState.loadRequested) return;
+                
+                this.contextState.isLoadingFromContext = true;
+                this.contextState.loadRequested = true;
+                
+                console.log('📥 Requesting context data from Node-RED...');
+                
+                // Send request to Node-RED to get context data
+                if (window.nodeRedScope) {
+                    window.nodeRedScope.send({ topic: 'load_context' });
+                } else {
+                    console.warn('⚠️ Node-RED scope not available yet');
+                }
+
+                // Set timeout to stop loading if no response
+                setTimeout(() => {
+                    if (this.contextState.isLoadingFromContext) {
+                        console.log('⏱️ Context load timeout - continuing anyway');
+                        this.contextState.isLoadingFromContext = false;
+                        this.contextState.dataLoaded = true;
+                        // Ενημέρωση UI ακόμα κι αν δεν πήραμε context data
+                        this.updateDisplay();
+                    }
+                }, 1000); // ΥΠΕΡ-ΓΡΗΓΟΡΟ: 1 δευτερόλεπτο αντί για 2
+            }
+
+            updateStatistics() {
+                // ΜΗΝ σταματάς τις ενημερώσεις ενώ φορτώνεις από context
+                
+                // Reset stats if it's a new day
+                var currentDate = new Date().toDateString();
+                if (currentDate !== this.stats.lastReset) {
+                    this.stats = {
+                        sum: 0,
+                        count: 0,
+                        max: 0,
+                        lastReset: currentDate
+                    };
+                }
+
+                // Update display
+                var average = this.stats.count > 0 ? this.stats.sum / this.stats.count : 0;
+                this.updateElement('statAverage', Math.round(average));
+                
+                this.updateElement('statMaximum', Math.round(this.stats.max));
+            }
+
+            trackStatistics(acLoads) {
+                // ΜΗΝ σταματάς τις ενημερώσεις ενώ φορτώνεις από context
+                // Τα στατιστικά πρέπει να ενημερώνονται με νέα δεδομένα
+                
+                if (acLoads !== null && acLoads !== undefined && acLoads >= 0) {
+                    this.stats.sum += acLoads;
+                    this.stats.count++;
+                    
+                    if (acLoads > this.stats.max) {
+                        this.stats.max = acLoads;
+                    }
+                    
+                    this.updateStatistics();
+                    this.saveStatistics();
+                }
+            }
+            
+            saveStatistics() {
+                if (window.nodeRedScope) {
+                    const statsData = {
+                        sum: this.stats.sum,
+                        count: this.stats.count,
+                        max: this.stats.max,
+                        lastReset: this.stats.lastReset
+                    };
+                    
+                    window.nodeRedScope.send({ 
+                        topic: 'save_context', 
+                        payload: { key: 'venus_stats', value: statsData } 
+                    });
+                }
+            }
+            
+            updateDisplay() {
+                // ΜΗΝ σταματάς τις ενημερώσεις ενώ φορτώνεις από context
+                // Αντίθετα, ενημέρωσε με ό,τι δεδομένα έχεις διαθέσιμα
+                
+                // Grid Power - show "Disconnected" if 0, less than 2, negative, or null
+                var gridPower = this.parseNumber(this.data["Grid Power"]);
+                var gridPowerElement = document.getElementById('gridPower');
+                var gridPowerUnit = gridPowerElement ? gridPowerElement.nextElementSibling : null;
+                
+                if (gridPower === null || gridPower === 0 || gridPower < 2) {
+                    this.updateElement('gridPower', 'Disconnected');
+                    if (gridPowerElement) gridPowerElement.classList.add('disconnected');
+                    if (gridPowerUnit && gridPowerUnit.classList.contains('power-unit')) {
+                        gridPowerUnit.style.display = 'none';
+                    }
+                } else {
+                    this.updateElement('gridPower', this.formatPowerValue(gridPower));
+                    if (gridPowerElement) gridPowerElement.classList.remove('disconnected');
+                    if (gridPowerUnit && gridPowerUnit.classList.contains('power-unit')) {
+                        gridPowerUnit.style.display = 'block';
+                    }
+                }
+
+                // PV - show "Disconnected" if 0, less than 2, negative, or null
+                var pv = this.parseNumber(this.data["PV"]);
+                var pvElement = document.getElementById('pvPower');
+                var pvUnit = pvElement ? pvElement.nextElementSibling : null;
+                
+                if (pv === null || pv === 0 || pv < 2) {
+                    this.updateElement('pvPower', 'Disconnected');
+                    if (pvElement) pvElement.classList.add('disconnected');
+                    if (pvUnit && pvUnit.classList.contains('power-unit')) {
+                        pvUnit.style.display = 'none';
+                    }
+                } else {
+                    this.updateElement('pvPower', this.formatPowerValue(pv));
+                    if (pvElement) pvElement.classList.remove('disconnected');
+                    if (pvUnit && pvUnit.classList.contains('power-unit')) {
+                        pvUnit.style.display = 'block';
+                    }
+                }
+
+                // AC Loads - show "Disconnected" if 0, less than 2, negative, or null
+                var acLoads = this.parseNumber(this.data["AC Loads"]);
+                var acLoadElement = document.getElementById('acLoadsPower');
+                var acLoadUnit = acLoadElement ? acLoadElement.nextElementSibling : null;
+                
+                if (acLoads === null || acLoads === 0 || acLoads < 2) {
+                    this.updateElement('acLoadsPower', 'Disconnected');
+                    if (acLoadElement) acLoadElement.classList.add('disconnected');
+                    if (acLoadUnit && acLoadUnit.classList.contains('power-unit')) {
+                        acLoadUnit.style.display = 'none';
+                    }
+                } else {
+                    this.updateElement('acLoadsPower', Math.round(acLoads));
+                    if (acLoadElement) acLoadElement.classList.remove('disconnected');
+                    if (acLoadUnit && acLoadUnit.classList.contains('power-unit')) {
+                        acLoadUnit.style.display = 'block';
+                    }
+                }
+
+                // Update chart with new values
+                this.trackStatistics(acLoads);
+
+                // Battery details
+                var batteryVoltage = this.parseNumber(this.data["Battery Voltage"]);
+                this.updateElement('batteryVoltage', this.formatDecimalValue(batteryVoltage));
+
+                var batteryCurrent = this.parseNumber(this.data["Battery Current"]);
+                this.updateElement('batteryCurrent', this.formatDecimalValue(batteryCurrent));
+
+                // Use battery power from data (sent from Node-RED)
+                var batteryPower = this.parseNumber(this.data["Battery Power"]);
+                this.updateElement('batteryPower', this.formatPowerValue(batteryPower));
+
+                // SoC, SoH, and Temperature
+                var soc = this.parseNumber(this.data["SoC"]);
+                if (soc !== null) {
+                    this.updateElement('batterySoc', soc + '%');
+                } else {
+                    this.updateElement('batterySoc', '--%');
+                }
+
+                var soh = this.parseNumber(this.data["SoH"]);
+                if (soh !== null) {
+                    this.updateElement('batterySoH', Math.round(soh));
+                } else {
+                    this.updateElement('batterySoH', '--');
+                }
+
+                var temp = this.parseNumber(this.data["Temp"]);
+                if (temp !== null) {
+                    this.updateElement('batteryTemp', temp.toFixed(1));
+                } else {
+                    this.updateElement('batteryTemp', '--');
+                }
+
+                // Battery status based on current
+                var batteryStatus = this.getBatteryStatus(batteryCurrent, batteryPower);
+                this.updateElement('batteryStatusText', batteryStatus);
+            }
+
+            updateElement(id, value) {
+                var element = document.getElementById(id);
+                if (element) {
+                    element.textContent = value;
+                } else {
+                    // Try again after a short delay
+                    setTimeout(() => {
+                        var retryElement = document.getElementById(id);
+                        if (retryElement) {
+                            retryElement.textContent = value;
+                        }
+                    }, 100);
+                }
+            }
+
+            formatPowerValue(power) {
+                if (power === null || power === undefined) return '--';
+                if (!Number.isFinite(power)) return '--';
+                return Math.round(power).toString();
+            }
+
+            formatDecimalValue(value) {
+                if (value === null || value === undefined) return '--';
+                if (!Number.isFinite(value)) return '--';
+                return value.toFixed(2);
+            }
+
+            calculateBatterySOC(voltage) {
+                if (voltage === null || voltage === undefined) return null;
+                if (!Number.isFinite(voltage)) return null;
+                if (voltage >= 54) return 100;
+                if (voltage >= 53) return 90;
+                if (voltage >= 52.5) return 80;
+                if (voltage >= 52) return 70;
+                if (voltage >= 51.5) return 60;
+                if (voltage >= 51) return 50;
+                if (voltage >= 50.5) return 40;
+                if (voltage >= 50) return 30;
+                if (voltage >= 49.5) return 20;
+                if (voltage >= 49) return 10;
+                return 5;
+            }
+
+            getBatteryStatus(current, power) {
+                if (current === null || current === undefined) return 'Discharging';
+                if (!Number.isFinite(current)) return 'Discharging';
+                if (current > 0) return 'Charging';
+                return 'Discharging';
+            }
+
+            parseNumber(value) {
+                if (value === null || value === undefined || value === '') return null;
+                
+                if (typeof value === 'number') {
+                    return Number.isFinite(value) ? value : null;
+                }
+                
+                if (typeof value === 'string') {
+                    var cleaned = value.replace(/[^\\d.-]/g, '');
+                    var num = parseFloat(cleaned);
+                    return Number.isFinite(num) ? num : null;
+                }
+                
+                return Number.isFinite(Number(value)) ? Number(value) : null;
+            }
+
+            // Method to update with Node-RED data
+            updateWithNodeRedData(msg) {
+                try {
+                    if (!msg) return;
+                    
+                    // ΜΗΝ σταματάς τις ενημερώσεις ενώ φορτώνεις από context
+                    // Τα νέα δεδομένα πρέπει να μπορούν να ενημερώνουν το UI
+                    
+                    // Check if data is in flat properties of msg or msg.payload
+                    var hasFlatProps = (msg.Grid_Power !== undefined || msg.GridPower !== undefined || msg.grid_power !== undefined ||
+                    msg.AC_Loads !== undefined || msg.ACLoads !== undefined || msg.ac_loads !== undefined ||
+                    msg.AC_Load !== undefined || msg.ac_load !== undefined ||
+                    msg.Battery_Voltage !== undefined || msg.BatteryVoltage !== undefined || msg.battery_voltage !== undefined ||
+                    msg.Battery_Current !== undefined || msg.BatteryCurrent !== undefined || msg.battery_current !== undefined ||
+                    msg.Battery_Power !== undefined || msg.BatteryPower !== undefined || msg.battery_power !== undefined ||
+                    msg.SoC !== undefined || msg.soc !== undefined ||
+                    msg.SoH !== undefined || msg.soh !== undefined ||
+                    msg.Temp !== undefined || msg.temp !== undefined || msg.Temperature !== undefined ||
+                    msg.PV !== undefined || msg.pv !== undefined) ||
+                    (msg.payload && (msg.payload.Grid_Power !== undefined || msg.payload.GridPower !== undefined || msg.payload.grid_power !== undefined ||
+                    msg.payload.AC_Loads !== undefined || msg.payload.ACLoads !== undefined || msg.payload.ac_loads !== undefined ||
+                    msg.payload.AC_Load !== undefined || msg.payload.ac_load !== undefined || msg.payload['Grid Power'] !== undefined || msg.payload['AC Loads'] !== undefined ||
+                    msg.payload['Battery Voltage'] !== undefined || msg.payload.Battery_Voltage !== undefined || msg.payload.BatteryVoltage !== undefined || msg.payload.battery_voltage !== undefined ||
+                    msg.payload['Battery Current'] !== undefined || msg.payload.Battery_Current !== undefined || msg.payload.BatteryCurrent !== undefined || msg.payload.battery_current !== undefined ||
+                    msg.payload['Battery Power'] !== undefined || msg.payload.Battery_Power !== undefined || msg.payload.BatteryPower !== undefined || msg.payload.battery_power !== undefined ||
+                    msg.payload['SoC'] !== undefined || msg.payload.SoC !== undefined || msg.payload.soc !== undefined ||
+                    msg.payload['SoH'] !== undefined || msg.payload.SoH !== undefined || msg.payload.soh !== undefined ||
+                    msg.payload['Temp'] !== undefined || msg.payload.Temp !== undefined || msg.payload.temp !== undefined || msg.payload.Temperature !== undefined ||
+                    msg.payload['PV'] !== undefined || msg.payload['pv'] !== undefined));
+                    
+                    if (hasFlatProps) {
+                        this.processFlatProperties(msg);
+                        // Don't call updateDisplay() here - accumulation system will handle it
+                        return;
+                    }
+                    
+                    // Try different possible locations for the data
+                    let data = msg.payload || msg.data || msg.value || msg;
+                    
+                    if (typeof data === 'string') {
+                        try {
+                            data = JSON.parse(data);
+                        } catch (e) {
+                            data = { value: data, name: msg.topic || 'unknown' };
+                        }
+                    }
+                    
+                    if (!data) return;
+                    
+                    // Handle array format
+                    if (Array.isArray(data)) {
+                        data.forEach(item => this.processDataItem(item));
+                    } else if (typeof data === 'object') {
+                        // Special case: if msg has topic and payload is object with value, use topic as name
+                        if (msg.topic && data.value !== undefined) {
+                            this.processDataItem({ name: msg.topic, value: data.value });
+                        } else {
+                            this.processDataItem(data);
+                        }
+                    } else {
+                        // Handle primitive values
+                        var name = msg.topic || 'unknown';
+                        this.processDataItem({ name: name, value: data });
+                    }
+                    
+                    // Don't call updateDisplay() here - accumulation system will handle it
+                } catch(e) {
+                }
+            }
+            
+            processFlatProperties(msg) {
+                // Helper function to get value from msg or msg.payload
+                const getValue = (keys) => {
+                    for (const key of keys) {
+                        if (msg[key] !== undefined) return msg[key];
+                        if (msg.payload && msg.payload[key] !== undefined) return msg.payload[key];
+                    }
+                    return undefined;
+                };
+
+                // Grid Power - FIX: Proper handling of 0 value
+                const gridPowerVal = getValue(['Grid_Power', 'GridPower', 'grid_power', 'Grid Power', 'gridPower']);
+                if (gridPowerVal !== undefined) {
+                    this.accumulateDataUpdate('gridPower', this.parseNumber(gridPowerVal));
+                }
+                
+                // PV
+                const pvVal = getValue(['PV', 'pv', 'pv power']);
+                if (pvVal !== undefined) {
+                    this.accumulateDataUpdate('pv', this.parseNumber(pvVal));
+                }
+                
+                // AC Loads - FIX: Proper handling of 0 value
+                const acLoadsVal = getValue(['AC_Loads', 'ACLoads', 'ac_loads', 'AC_Load', 'ac_load', 'AC Loads', 'acLoads']);
+                if (acLoadsVal !== undefined) {
+                    this.accumulateDataUpdate('acLoads', this.parseNumber(acLoadsVal));
+                }
+                
+                const batteryVoltageVal = getValue(['Battery_Voltage', 'BatteryVoltage', 'battery_voltage', 'Battery Voltage', 'batteryVoltage', 'Volt battery']);
+                if (batteryVoltageVal !== undefined) {
+                    this.accumulateDataUpdate('batteryVoltage', this.parseNumber(batteryVoltageVal));
+                }
+                
+                const batteryCurrentVal = getValue(['Battery_Current', 'BatteryCurrent', 'battery_current', 'Battery Current', 'batteryCurrent', 'current battery']);
+                if (batteryCurrentVal !== undefined) {
+                    this.accumulateDataUpdate('batteryCurrent', this.parseNumber(batteryCurrentVal));
+                }
+                
+                const batteryPowerVal = getValue(['Battery_Power', 'BatteryPower', 'battery_power', 'Battery Power', 'batteryPower', 'power battery']);
+                if (batteryPowerVal !== undefined) {
+                    this.accumulateDataUpdate('batteryPower', this.parseNumber(batteryPowerVal));
+                }
+                
+                const socVal = getValue(['SoC', 'soc', 'soc battery']);
+                if (socVal !== undefined) {
+                    this.accumulateDataUpdate('soc', this.parseNumber(socVal));
+                }
+                
+                const sohVal = getValue(['SoH', 'soh', 'soh battery']);
+                if (sohVal !== undefined) {
+                    this.accumulateDataUpdate('soh', this.parseNumber(sohVal));
+                }
+                
+                const tempVal = getValue(['Temp', 'temp', 'temperature', 'temp battery']);
+                if (tempVal !== undefined) {
+                    this.accumulateDataUpdate('temp', this.parseNumber(tempVal));
+                }
+            }
+            
+            processDataItem(item) {
+                try {
+                    if (!item || typeof item !== 'object') return;
+                    
+                    var name = item.name || item.Name || item.key || item.Key || item.topic || item.Topic;
+                    var value = item.value || item.Value || item.val || item.Val || item.data || item.Data;
+                    
+                    if (!name) return;
+                    
+                    var nameStr = String(name).toLowerCase().trim();
+                    var parsedValue = this.parseNumber(value);
+                    
+                    if (nameStr.includes('grid') && nameStr.includes('power')) {
+                        this.accumulateDataUpdate('gridPower', parsedValue);
+                    }
+                    else if ((nameStr.includes('ac') || nameStr.includes('load') || nameStr.includes('loads')) && nameStr.includes('power')) {
+                        this.accumulateDataUpdate('acLoads', parsedValue);
+                    }
+                    else if (nameStr.includes('ac') && !nameStr.includes('power')) {
+                        this.accumulateDataUpdate('acLoads', parsedValue);
+                    }
+                    else if (nameStr.includes('load') && !nameStr.includes('power')) {
+                        this.accumulateDataUpdate('acLoads', parsedValue);
+                    }
+                    else if (nameStr.includes('battery') && nameStr.includes('voltage')) {
+                        this.accumulateDataUpdate('batteryVoltage', parsedValue);
+                    }
+                    else if (nameStr.includes('volt') && nameStr.includes('battery')) {
+                        this.accumulateDataUpdate('batteryVoltage', parsedValue);
+                    }
+                    else if (nameStr.includes('battery') && nameStr.includes('current')) {
+                        this.accumulateDataUpdate('batteryCurrent', parsedValue);
+                    }
+                    else if (nameStr.includes('current') && nameStr.includes('battery')) {
+                        this.accumulateDataUpdate('batteryCurrent', parsedValue);
+                    }
+                    else if (nameStr.includes('battery') && nameStr.includes('power')) {
+                        this.accumulateDataUpdate('batteryPower', parsedValue);
+                    }
+                    else if (nameStr.includes('power') && nameStr.includes('battery')) {
+                        this.accumulateDataUpdate('batteryPower', parsedValue);
+                    }
+                    else if (nameStr === 'soc') {
+                        this.accumulateDataUpdate('soc', parsedValue);
+                    }
+                    else if (nameStr.includes('soc') && nameStr.includes('battery')) {
+                        this.accumulateDataUpdate('soc', parsedValue);
+                    }
+                    else if (nameStr === 'soh') {
+                        this.accumulateDataUpdate('soh', parsedValue);
+                    }
+                    else if (nameStr.includes('soh') && nameStr.includes('battery')) {
+                        this.accumulateDataUpdate('soh', parsedValue);
+                    }
+                    else if (nameStr === 'temp' || nameStr === 'temperature') {
+                        this.accumulateDataUpdate('temp', parsedValue);
+                    }
+                    else if (nameStr.includes('temp') && nameStr.includes('battery')) {
+                        this.accumulateDataUpdate('temp', parsedValue);
+                    }
+                    else if (nameStr === 'voltage' || nameStr === 'volt') {
+                        this.accumulateDataUpdate('batteryVoltage', parsedValue);
+                    }
+                    else if (nameStr === 'current') {
+                        this.accumulateDataUpdate('batteryCurrent', parsedValue);
+                    }
+                } catch(e) {
+                }
+            }
+
+            // ULTIMATE Context Handler - Smart filtering for Venus OS data
+            saveContextData(scope) {
+                const contextData = {
+                    gridPower: this.data["Grid Power"],
+                    pv: this.data["PV"],
+                    acLoads: this.data["AC Loads"],
+                    batteryVoltage: this.data["Battery Voltage"],
+                    batteryCurrent: this.data["Battery Current"],
+                    batteryPower: this.data["Battery Power"],
+                    soc: this.data["SoC"],
+                    soh: this.data["SoH"],
+                    temp: this.data["Temp"],
+                    timestamp: Date.now()
+                };
+
+                // Send to Node-RED context handler
+                scope.send({ topic: 'save_context', payload: { key: 'venus_data', value: contextData } });
+            }
+
+            // Smart accumulation and filtering for incoming data
+            accumulateDataUpdate(dataKey, newValue) {
+                // Accept 0 as a valid value, but reject null, undefined, NaN, Infinity
+                if (newValue === null || newValue === undefined) {
+                    return; // Skip null/undefined values
+                }
+                
+                if (typeof newValue !== 'number' || !Number.isFinite(newValue)) {
+                    return; // Skip non-numeric or infinite values
+                }
+
+                // SPECIAL CASE: Grid power changes should update immediately for connection status
+                if (dataKey === 'gridPower') {
+                    const lastValue = this.lastSavedValues[dataKey];
+                    if (lastValue !== undefined) {
+                        // Check for connection/disconnection transitions
+                        const wasDisconnected = lastValue === 0 || lastValue < 2;
+                        const isDisconnected = newValue === 0 || newValue < 2;
+                        if (wasDisconnected !== isDisconnected) {
+                            // State changed - update immediately WITHOUT accumulation delay
+                            this.data["Grid Power"] = newValue;
+                            this.lastSavedValues[dataKey] = newValue;
+                            this.saveContextData(window.nodeRedScope);
+                            this.updateDisplay();
+                            return; // Don't accumulate, update immediately
+                        }
+                    }
+                }
+
+                // Clear any existing timeout
+                if (this.accumulationTimeout) {
+                    clearTimeout(this.accumulationTimeout);
+                }
+
+                // Add to accumulator (including 0!)
+                this.dataAccumulator[dataKey] = newValue;
+
+                // Set timeout to process accumulated data
+                this.accumulationTimeout = setTimeout(() => {
+                    this.processAccumulatedData();
+                }, this.ACCUMULATION_TIMEOUT);
+            }
+
+            processAccumulatedData() {
+                if (Object.keys(this.dataAccumulator).length === 0) return;
+
+                let hasRealChanges = false;
+
+                // Check each accumulated value against thresholds
+                for (const dataKey in this.dataAccumulator) {
+                    const newValue = this.dataAccumulator[dataKey];
+                    const lastValue = this.lastSavedValues[dataKey];
+                    let threshold;
+
+                    // Determine threshold based on data type
+                    if (dataKey.includes('Power') || dataKey === 'acLoads' || dataKey === 'gridPower') {
+                        threshold = this.POWER_CHANGE_THRESHOLD;
+                    } else if (dataKey.includes('Voltage') || dataKey === 'batteryVoltage') {
+                        threshold = this.VOLTAGE_CHANGE_THRESHOLD;
+                    } else if (dataKey.includes('Current') || dataKey === 'batteryCurrent') {
+                        threshold = this.CURRENT_CHANGE_THRESHOLD;
+                    } else if (dataKey === 'soc' || dataKey === 'soh') {
+                        threshold = this.PERCENTAGE_CHANGE_THRESHOLD;
+                    } else if (dataKey === 'temp') {
+                        threshold = this.TEMP_CHANGE_THRESHOLD;
+                    } else {
+                        threshold = 0.01; // Default small threshold
+                    }
+
+                    const oldValue = lastValue !== undefined ? lastValue : 0;
+                    if (Math.abs(newValue - oldValue) >= threshold) {
+                        hasRealChanges = true;
+                    }
+                }
+
+                if (hasRealChanges) {
+                    // Apply accumulated changes to main data
+                    for (const dataKey in this.dataAccumulator) {
+                        const newValue = this.dataAccumulator[dataKey];
+
+                        // Map accumulator keys back to data keys
+                        switch (dataKey) {
+                            case 'gridPower':
+                                this.data["Grid Power"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'pv':
+                                this.data["PV"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'acLoads':
+                                this.data["AC Loads"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'batteryVoltage':
+                                this.data["Battery Voltage"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'batteryCurrent':
+                                this.data["Battery Current"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'batteryPower':
+                                this.data["Battery Power"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'soc':
+                                this.data["SoC"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'soh':
+                                this.data["SoH"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                            case 'temp':
+                                this.data["Temp"] = newValue;
+                                this.lastSavedValues[dataKey] = newValue;
+                                break;
+                        }
+                    }
+
+                    // Save to context
+                    this.saveContextData(window.nodeRedScope);
+
+                    // Update display
+                    this.updateDisplay();
+                }
+
+                // Clear accumulator and timeout
+                this.dataAccumulator = {};
+                this.accumulationTimeout = null;
+            }
+
+            // Process context data received from Node-RED
+            processContextData(contextData) {
+                this.contextState.isLoadingFromContext = true;
+
+                try {
+                    if (contextData && typeof contextData === 'object') {
+                        // Load the saved data
+                        const data = contextData.data || contextData;
+                        const stats = contextData.stats;
+                        const alerts = contextData.alerts;
+                        
+                        // 🚨 SMART UPDATE: Ελέγχουμε αν τα alerts έχουν αλλάξει πριν κάνουμε update
+                        let alertsChanged = false;
+                        if (alerts && Array.isArray(alerts)) {
+                            const currentAlertsSignature = JSON.stringify(window.nodeRedAlerts || []);
+                            const newAlertsSignature = JSON.stringify(alerts);
+                            
+                            if (currentAlertsSignature !== newAlertsSignature) {
+                                console.log('🆕 Alerts changed! Updating...');
+                                console.log('  Old:', window.nodeRedAlerts ? window.nodeRedAlerts.length : 0, 'alerts');
+                                console.log('  New:', alerts.length, 'alerts');
+                                alertsChanged = true;
+                                window.nodeRedAlerts = alerts;
+                                window.lastDisplayedAlerts = [...alerts]; // Initialize tracking
+                            } else {
+                                console.log('✓ Alerts unchanged, skipping update');
+                            }
+                        }
+                        
+                        // Load the saved data into current data
+                        if (data.gridPower !== undefined) this.data["Grid Power"] = data.gridPower;
+                        if (data.pv !== undefined) this.data["PV"] = data.pv;
+                        if (data.acLoads !== undefined) this.data["AC Loads"] = data.acLoads;
+                        if (data.batteryVoltage !== undefined) this.data["Battery Voltage"] = data.batteryVoltage;
+                        if (data.batteryCurrent !== undefined) this.data["Battery Current"] = data.batteryCurrent;
+                        if (data.batteryPower !== undefined) this.data["Battery Power"] = data.batteryPower;
+                        if (data.soc !== undefined) this.data["SoC"] = data.soc;
+                        if (data.soh !== undefined) this.data["SoH"] = data.soh;
+                        if (data.temp !== undefined) this.data["Temp"] = data.temp;
+
+                        // Load statistics if available
+                        if (stats && typeof stats === 'object') {
+                            const currentDate = new Date().toDateString();
+                            
+                            // Check if stats are from today
+                            if (stats.lastReset === currentDate) {
+                                this.stats.sum = stats.sum || 0;
+                                this.stats.count = stats.count || 0;
+                                this.stats.max = stats.max || 0;
+                                this.stats.lastReset = stats.lastReset;
+                            } else {
+                                this.stats = {
+                                    sum: 0,
+                                    count: 0,
+                                    max: 0,
+                                    lastReset: currentDate
+                                };
+                            }
+                        }
+
+                        // Update last saved values for comparison
+                        this.lastSavedValues = {
+                            gridPower: data.gridPower,
+                            acLoads: data.acLoads,
+                            batteryVoltage: data.batteryVoltage,
+                            batteryCurrent: data.batteryCurrent,
+                            batteryPower: data.batteryPower,
+                            soc: data.soc,
+                            soh: data.soh,
+                            temp: data.temp
+                        };
+                        
+                        // ΕΝΗΜΕΡΩΣΗ UI ΑΜΕΣΑ ΜΕ ΤΑ CONTEXT DATA
+                        this.updateDisplay();
+                        
+                        // 🚨 Ενημέρωση alerts ΜΟΝΟ αν έχουν αλλάξει
+                        if (alertsChanged) {
+                            console.log('🔔 Triggering alerts update');
+                            if (typeof updateAlertsButton === 'function') {
+                                updateAlertsButton(true); // Immediate update
+                            }
+                            
+                            // Update modal if it's open
+                            const modal = document.getElementById('alertModal');
+                            if (modal && modal.classList.contains('show')) {
+                                console.log('📱 Modal is open - updating display');
+                                if (typeof displayAlerts === 'function') {
+                                    displayAlerts(window.nodeRedAlerts, true);
+                                }
+                            }
+                        }
+                    }
+                } catch(e) {
+                    console.error('❌ Error processing context data:', e);
+                } finally {
+                    this.contextState.isLoadingFromContext = false;
+                    this.contextState.dataLoaded = true;
+                    
+                    // Update statistics after loading is complete
+                    this.updateStatistics();
+                }
+            }
+        }
+
+        // Initialize only once
+        if (!window.venusSimple) {
+            window.venusSimple = new VenusSimple();
+        }
+    })();
+    </script>
+    <script type="text/javascript">
+        // Node-RED Dashboard integration
+        (function(scope) {
+            // Store scope globally for context handler
+            window.nodeRedScope = scope;
+            
+            // Wait for venusSimple to be ready
+            var checkReady = setInterval(function() {
+                if (window.venusSimple) {
+                    clearInterval(checkReady);
+                    
+                    // ΝΕΟ: ΖΗΤΑΜΕ ΤΑ CONTEXT DATA ΑΜΕΣΑ ΜΟΛΙΣ ΦΟΡΤΩΣΕΙ ΤΟ SCOPE
+                    window.venusSimple.requestContextData();
+                    
+                    // 🚨 ΚΡΙΣΙΜΟ: Ξεκινάμε αυτόματο polling για νέα alerts κάθε 3 δευτερόλεπτα
+                    console.log('⏰ Starting automatic alerts polling every 3 seconds');
+                    setInterval(function() {
+                        console.log('🔍 Polling for new alerts...');
+                        scope.send({ topic: 'load_context' });
+                    }, 3000); // Κάθε 3 δευτερόλεπτα
+
+                    // Watch for incoming messages from Node-RED
+                    scope.$watch('msg', function(msg) {
+                        if (msg) {
+                            // Update connection status - we received a message
+                            window.connectionStatus.lastMessageTime = Date.now();
+                            window.connectionStatus.isOnline = true;
+                            window.connectionStatus.reconnectAttempts = 0;
+
+                            // Handle merged alerts from Node-RED (only process 'venus_alerts' to avoid race with raw 'alerts_update')
+                            if (msg.topic === 'venus_alerts') {
+                                if (msg.payload && Array.isArray(msg.payload)) {
+                                    console.log('🔔 NEW ALERTS RECEIVED:', msg.payload.length, 'alerts');
+                                    
+                                    // Immediately update alerts without sending back to Node-RED
+                                    window.nodeRedAlerts = msg.payload;
+                                    window.lastDisplayedAlerts = [...msg.payload];
+                                    
+                                    // 🚨 ΚΡΙΣΙΜΟ: Ενημέρωση button badge ΑΜΕΣΑ (immediate = true)
+                                    updateAlertsButton(true);
+                                    
+                                    // 🚨 ΚΡΙΣΙΜΟ: Ενημέρωση modal αν είναι ανοιχτό
+                                    const modal = document.getElementById('alertModal');
+                                    if (modal && modal.classList.contains('show')) {
+                                        console.log('📱 Modal is open - updating alerts display');
+                                        displayAlerts(msg.payload, true);
+                                    }
+                                    
+                                    // 🚨 ΝΕΟ: Trigger visual notification για το χρήστη
+                                    const btn = document.getElementById('alertsButton');
+                                    if (btn && msg.payload.some(a => !a.read)) {
+                                        console.log('🎯 Triggering pulse animation for new alerts');
+                                        // Pulse animation για νέα alerts
+                                        btn.style.animation = 'none';
+                                        setTimeout(() => {
+                                            btn.style.animation = 'pulse 0.5s ease-in-out 3';
+                                        }, 10);
+                                    } else {
+                                        console.log('✓ No new unread alerts to animate');
+                                    }
+                                }
+                                return;
+                            }
+
+                            // Ignore raw 'alerts_update' messages here - they are processed server-side and 'venus_alerts' will be emitted
+                            if (msg.topic === 'alerts_update') {
+                                // Do nothing - prevents raw alerts (with differing timestamps) from overwriting read flags on the client
+                                return;
+                            }
+
+                            // Handle context data responses
+                            if (msg.topic === 'context_data') {
+                                window.venusSimple.processContextData(msg.payload || {});
+                                return;
+                            }
+                            
+                            // Skip outgoing messages that shouldn't be processed by UI
+                            if (msg.topic === 'load_context' || msg.topic === 'save_context' || msg.topic === 'mark_alerts_read') {
+                                return;
+                            }
+                            
+                            // ΜΗΝ σταματάς τις ενημερώσεις ενώ φορτώνεις από context
+                            // Τα νέα δεδομένα πρέπει να μπορούν να ενημερώνουν το UI
+                            
+                            // Handle regular data updates
+                            if (window.venusSimple) {
+                                window.venusSimple.updateWithNodeRedData(msg);
+                            } else {
+                                // console.warn('[venus] venusSimple not ready yet, skipping msg:', msg);
+                            }
+                        }
+                    });
+                    
+                    // Monitor Node-RED dashboard connection status
+                    scope.$watch('connected', function(connected) {
+                        window.connectionStatus.isOnline = connected;
+                        if (connected) {
+                            window.connectionStatus.lastMessageTime = Date.now();
+                            hideOfflineIndicator();
+                            // ΖΗΤΑΜΕ ΠΑΛΙ CONTEXT DATA ΜΕΤΑ ΑΠΟ ΕΠΑΝΑΣΥΝΔΕΣΗ ΓΙΑ ΣΙΓΟΥΡΙΑ
+                            window.venusSimple.requestContextData(); 
+                        } else {
+                            showOfflineIndicator();
+                        }
+                    });
+                }
+            }, 100);
+            
+        })(scope);
+    </script>
+
+    <script>
+        // Helper: allow manual testing of the UI update from the browser console.
+        // Usage in browser console:
+        // window.testNodeRedMsg({ payload: { name: 'AC Loads', value: 33 } });
+        window.testNodeRedMsg = function(msg) {
+            try {
+                if (window.venusSimple && typeof window.venusSimple.updateWithNodeRedData === 'function') {
+                    window.venusSimple.updateWithNodeRedData(msg);
+                    // console.log('[venus] testNodeRedMsg applied:', msg);
+                } else {
+                    // console.warn('[venus] venusSimple not ready yet');
+                }
+            } catch (e) {
+                // console.error('[venus] testNodeRedMsg error', e);
+            }
+        };
+    </script>
+
+    <script>
+        // Απενεργοποίηση pinch-zoom και double-tap zoom
+        (function(){
+            // Μπλοκάρισμα gesturestart για pinch-zoom
+            document.addEventListener('gesturestart', function(e){
+                e.preventDefault();
+                e.stopPropagation();
+            }, { passive: false });
+
+            // Μπλοκάρισμα gesturechange
+            document.addEventListener('gesturechange', function(e){
+                e.preventDefault();
+                e.stopPropagation();
+            }, { passive: false });
+
+            // Μπλοκάρισμα gestureend
+            document.addEventListener('gestureend', function(e){
+                e.preventDefault();
+                e.stopPropagation();
+            }, { passive: false });
+
+            // Μπλοκάρισμα multi-touch (pinch με δύο δάχτυλα)
+            document.addEventListener('touchstart', function(e){
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, { passive: false });
+
+            document.addEventListener('touchmove', function(e){
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, { passive: false });
+
+            // Μπλοκάρισμα double-tap zoom
+            var lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e){
+                var now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+        })();
+    </script>
+
+    <div id="alertModal" class="alert-modal">
+        <div class="alert-modal-content">
+            <div class="alert-modal-header">
+                <h2 class="alert-modal-title">Alerts</h2>
+                <div class="alert-modal-buttons">
+                    <button class="alert-read-btn" onclick="markAllAlertsAsRead()">Mark as Read</button>
+                    <button class="alert-close-btn" onclick="closeAlertsModal()">Close</button>
+                </div>
+            </div>
+            <div id="alertTableContainer">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="restartModal" class="alert-modal">
+        <div class="alert-modal-content" style="max-width:400px;">
+            <div class="alert-modal-header" style="border-bottom:none;justify-content:center;">
+                <h2 class="alert-modal-title" style="font-size:22px;">Επιβεβαίωση επανεκκίνησης</h2>
+            </div>
+            <div style="padding:18px 0 0 0;text-align:center;">
+                <span style="font-size:18px;color:#FFD700;font-weight:500;">Είστε σίγουροι ότι θέλετε να κάνετε επανεκκίνηση του συστήματος;</span>
+            </div>
+            <div style="display:flex;justify-content:center;gap:18px;padding:28px 0 0 0;">
+                <button id="restartCancelBtn" class="alert-close-btn" style="min-width:90px;">Άκυρο</button>
+                <button id="restartOkBtn" class="alert-read-btn" style="min-width:90px;">Επανεκκίνηση</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global alerts storage
+        window.nodeRedAlerts = [];
+        window.alertRefreshInterval = null;
+        window.alertButtonUpdateTimeout = null;
+        window.lastDisplayedAlerts = null; // Track last displayed alerts to prevent unnecessary re-renders
+        
+        // Connection status tracking
+        window.connectionStatus = {
+            isOnline: true,
+            lastMessageTime: Date.now(),
+            reconnectAttempts: 0,
+            maxReconnectAttempts: 5
+        };
+        
+        // Empty functions to prevent errors
+        function showOfflineIndicator() {
+            // Disabled - using Node-RED's built-in connection status
+        }
+        
+        function hideOfflineIndicator() {
+            // Disabled - using Node-RED's built-in connection status
+        }
+        
+        // Update Alerts button text with count of unread alerts
+        function updateAlertsButton(immediate = false) {
+            // If immediate update requested (e.g., from new alerts), skip debounce
+            if (immediate) {
+                doUpdateAlertsButton();
+                return;
+            }
+            
+            // Clear any pending update
+            if (window.alertButtonUpdateTimeout) {
+                clearTimeout(window.alertButtonUpdateTimeout);
+            }
+            
+            // Debounce updates to prevent flickering
+            window.alertButtonUpdateTimeout = setTimeout(() => {
+                doUpdateAlertsButton();
+            }, 100); // Small debounce delay
+        }
+        
+        function doUpdateAlertsButton() {
+            var btn = document.getElementById('alertsButton');
+            if (!btn) {
+                console.warn('⚠️ alertsButton not found!');
+                return;
+            }
+            var alerts = window.nodeRedAlerts && Array.isArray(window.nodeRedAlerts) ? window.nodeRedAlerts : [];
+            // ❗ Δείξε μόνο τα UNREAD στο badge
+            var unreadCount = alerts.filter(a => !a.read).length;
+            
+            console.log('🔄 Updating alerts button:', {
+                total: alerts.length,
+                unread: unreadCount
+            });
+            
+            // Store previous count to avoid unnecessary DOM updates
+            var previousCount = btn.dataset.unreadCount || 0;
+            if (parseInt(previousCount) === unreadCount) {
+                console.log('✅ Badge count unchanged, skipping DOM update');
+                return; // No change, skip update
+            }
+            
+            btn.dataset.unreadCount = unreadCount;
+            
+            if (unreadCount > 0) {
+                btn.innerHTML = `Alerts <span class="alerts-badge" id="alertsBadge">${unreadCount}</span>`;
+                console.log('🔔 Badge updated with', unreadCount, 'unread alerts');
+            } else {
+                btn.textContent = 'Alerts';
+                console.log('✓ No unread alerts - badge removed');
+            }
+        }
+
+        // Open alerts modal
+        function openAlertsModal() {
+            console.log('📱 Opening alerts modal');
+            document.getElementById('alertModal').classList.add('show');
+            // Don't mark alerts as read when opening modal - only when user clicks "Mark as Read"
+            // Force display of alerts when modal opens
+            const alerts = window.nodeRedAlerts && Array.isArray(window.nodeRedAlerts) ? window.nodeRedAlerts : [];
+            displayAlerts(alerts, true); // Force display
+            updateAlertsButton();
+            
+            // CRITICAL FIX: Enable periodic refresh while modal is open
+            // Checks for new alerts every 1 second while modal is open
+            if (window.alertRefreshInterval) {
+                clearInterval(window.alertRefreshInterval);
+            }
+            console.log('⏰ Starting modal refresh (1 second intervals)');
+            window.alertRefreshInterval = setInterval(() => {
+                const currentModal = document.getElementById('alertModal');
+                if (currentModal && currentModal.classList.contains('show')) {
+                    // Ζητάμε νέα data από το Node-RED
+                    if (window.nodeRedScope && typeof window.nodeRedScope.send === 'function') {
+                        console.log('🔄 Modal refresh: requesting latest alerts');
+                        window.nodeRedScope.send({ topic: 'load_context' });
+                    }
+                    
+                    // Ενημέρωση display με τα τρέχοντα alerts
+                    const currentAlerts = window.nodeRedAlerts && Array.isArray(window.nodeRedAlerts) ? window.nodeRedAlerts : [];
+                    displayAlerts(currentAlerts, true);
+                } else {
+                    console.log('✓ Modal closed - stopping modal refresh');
+                    clearInterval(window.alertRefreshInterval);
+                    window.alertRefreshInterval = null;
+                }
+            }, 1000); // Check every 1 second
+        }
+        
+        // Close alerts modal
+        function closeAlertsModal() {
+            document.getElementById('alertModal').classList.remove('show');
+            
+            // Stop auto-refresh when modal closes (if any interval exists)
+            if (window.alertRefreshInterval) {
+                clearInterval(window.alertRefreshInterval);
+                window.alertRefreshInterval = null;
+            }
+            
+            // Clear any pending button update timeout
+            if (window.alertButtonUpdateTimeout) {
+                clearTimeout(window.alertButtonUpdateTimeout);
+                window.alertButtonUpdateTimeout = null;
+            }
+        }
+        
+        // Mark all alerts as read
+        function markAllAlertsAsRead() {
+            if (window.nodeRedAlerts && Array.isArray(window.nodeRedAlerts)) {
+                
+                const readAlerts = window.nodeRedAlerts.map(alert => ({ 
+                    ...alert, 
+                    read: true
+                }));
+                
+                if (window.nodeRedScope) {
+                    // Ask Node-RED to mark alerts as read in the context handler
+                    // (this updates persisted state and broadcasts to all UIs)
+                    window.nodeRedScope.send({ topic: 'mark_alerts_read' });
+                }
+                
+                window.nodeRedAlerts = readAlerts;
+                window.lastDisplayedAlerts = [...readAlerts];
+                updateAlertsButton();
+                
+                if (document.getElementById('alertModal').classList.contains('show')) {
+                    displayAlerts(readAlerts, true);
+                }
+            }
+        }
+        
+        // Fetch alerts from Node-RED
+        function fetchAlerts() {
+            if (window.nodeRedAlerts && window.nodeRedAlerts.length > 0) {
+                displayAlerts(window.nodeRedAlerts, true); // Force display when called from fetchAlerts
+            } else {
+                displayNoAlerts();
+            }
+        }
+        
+        // Display alerts in table (updated for new format)
+        function displayAlerts(alerts, forceDisplay = false) {
+            console.log('📋 displayAlerts called:', {
+                alertsCount: alerts ? alerts.length : 0,
+                forceDisplay: forceDisplay
+            });
+            
+            const container = document.getElementById('alertTableContainer');
+            if (!alerts || alerts.length === 0) {
+                // Check if we need to update from "has alerts" to "no alerts"
+                if (window.lastDisplayedAlerts !== null && window.lastDisplayedAlerts.length > 0) {
+                    console.log('✓ No alerts - displaying empty state');
+                    container.innerHTML = '<div class="alert-table-wrapper"><div class="alert-no-data">No active alerts</div></div>';
+                    window.lastDisplayedAlerts = [];
+                }
+                return;
+            }
+            
+            // If force display (from modal open, mark as read, delete, etc.), always display
+            if (forceDisplay) {
+                // Update last displayed alerts
+                window.lastDisplayedAlerts = [...alerts];
+                
+                // Ταξινόμηση: Νέα (unread) alerts πάνω, μετά τα διαβασμένα
+                const sortedAlerts = [...alerts].sort((a, b) => {
+                    // Unread alerts first
+                    if (!a.read && b.read) return -1;
+                    if (a.read && !b.read) return 1;
+                    // If both read or both unread, sort by time (newest first)
+                    return new Date(b.time) - new Date(a.time);
+                });
+                
+                let html = '<div class="alert-table-wrapper">';
+                html += '<table class="alert-table" style="border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(141,198,63,0.15);">';
+                html += '<thead><tr>';
+                html += '<th style="width:55%;text-align:left;">Description</th>';
+                html += '<th style="width:30%;text-align:left;">Date & Time</th>';
+                html += '<th style="width:15%;text-align:center;">Status</th>';
+                html += '</tr></thead>';
+                html += '<tbody>';
+                sortedAlerts.forEach((alert) => {
+                    // Format time to Greek locale: ημέρα, μήνας, χρόνος, ώρα
+                    let timeStr = '';
+                    if (alert.time) {
+                        try {
+                            const d = new Date(alert.time);
+                            timeStr = d.toLocaleString('el-GR', {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit'
+                            });
+                        } catch(e) {
+                            timeStr = alert.time;
+                        }
+                    }
+                    const status = alert.read ? '✓ Διαβασμένο' : '🔔 Νέο';
+                    const statusColor = alert.read ? '#8DC63F' : '#FFD700';
+                    const rowStyle = alert.read ? 'opacity:0.6;background:#3a3a3a;' : '';
+                    html += `<tr style="${rowStyle}background:#4a4a4a;border-radius:8px;">`;
+                    html += `<td style="font-size:17px;font-weight:500;color:#FFD700;padding:14px 10px;">${alert.description || ''}</td>`;
+                    html += `<td style="font-size:15px;color:#8DC63F;padding:14px 10px;">${timeStr}</td>`;
+                    html += `<td style="font-size:14px;color:${statusColor};text-align:center;font-weight:600;padding:14px 10px;">${status}</td>`;
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+                html += '</div>';
+                container.innerHTML = html;
+                return;
+            }
+            
+            // For automatic updates from Node-RED, check if count changed
+            const countChanged = !window.lastDisplayedAlerts || window.lastDisplayedAlerts.length !== alerts.length;
+            
+            if (countChanged) {
+                // Update last displayed alerts
+                window.lastDisplayedAlerts = [...alerts];
+                
+                // Ταξινόμηση: Νέα (unread) alerts πάνω, μετά τα διαβασμένα
+                const sortedAlerts = [...alerts].sort((a, b) => {
+                    // Unread alerts first
+                    if (!a.read && b.read) return -1;
+                    if (a.read && !b.read) return 1;
+                    // If both read or both unread, sort by time (newest first)
+                    return new Date(b.time) - new Date(a.time);
+                });
+                
+                let html = '<div class="alert-table-wrapper">';
+                html += '<table class="alert-table" style="border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(141,198,63,0.15);">';
+                html += '<thead><tr>';
+                html += '<th style="width:55%;text-align:left;">Description</th>';
+                html += '<th style="width:30%;text-align:left;">Date & Time</th>';
+                html += '<th style="width:15%;text-align:center;">Status</th>';
+                html += '</tr></thead>';
+                html += '<tbody>';
+                sortedAlerts.forEach((alert) => {
+                    // Format time to Greek locale: ημέρα, μήνας, χρόνος, ώρα
+                    let timeStr = '';
+                    if (alert.time) {
+                        try {
+                            const d = new Date(alert.time);
+                            timeStr = d.toLocaleString('el-GR', {
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit'
+                            });
+                        } catch(e) {
+                            timeStr = alert.time;
+                        }
+                    }
+                    const status = alert.read ? '✓ Διαβασμένο' : '🔔 Νέο';
+                    const statusColor = alert.read ? '#8DC63F' : '#FFD700';
+                    const rowStyle = alert.read ? 'opacity:0.6;background:#3a3a3a;' : '';
+                    html += `<tr style="${rowStyle}background:#4a4a4a;border-radius:8px;">`;
+                    html += `<td style="font-size:17px;font-weight:500;color:#FFD700;padding:14px 10px;">${alert.description || ''}</td>`;
+                    html += `<td style="font-size:15px;color:#8DC63F;padding:14px 10px;">${timeStr}</td>`;
+                    html += `<td style="font-size:14px;color:${statusColor};text-align:center;font-weight:600;padding:14px 10px;">${status}</td>`;
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+                html += '</div>';
+                container.innerHTML = html;
+            }
+        }
+        
+        // Delete alert
+        function deleteAlert(index) {
+            if (window.nodeRedAlerts && index >= 0 && index < window.nodeRedAlerts.length) {
+                window.nodeRedAlerts.splice(index, 1);
+                displayAlerts(window.nodeRedAlerts, true); // Force re-render after delete
+                // Persist delete to Node-RED context so it survives refresh
+                if (window.nodeRedScope) {
+                    window.nodeRedScope.send({
+                        topic: 'save_context',
+                        payload: { key: 'venus_alerts', value: window.nodeRedAlerts }
+                    });
+                }
+            }
+        }
+        
+        // Display no alerts message
+        function displayNoAlerts() {
+            const container = document.getElementById('alertTableContainer');
+            // Check if we need to update from "has alerts" to "no alerts"
+            if (window.lastDisplayedAlerts === null || window.lastDisplayedAlerts.length > 0) {
+                container.innerHTML = '<div class="alert-table-wrapper"><div class="alert-no-data">✓ No active alerts</div></div>';
+                window.lastDisplayedAlerts = [];
+            }
+        }
+        
+        // Update alerts from Node-RED (process only merged alerts from server)
+        function updateAlertsFromNodeRED(newAlerts) {
+            if (!Array.isArray(newAlerts)) return;
+
+            // Always replace with server data (already filtered and merged)
+            window.nodeRedAlerts = newAlerts;
+            window.lastDisplayedAlerts = [...newAlerts];
+            updateAlertsButton();
+
+            // Update modal if it's open
+            if (document.getElementById('alertModal').classList.contains('show')) {
+                displayAlerts(newAlerts, true);
+            }
+        }
+    // Initial update of Alerts button on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 DOM Content Loaded - Initializing alerts system');
+        console.log('📊 Initial alerts:', window.nodeRedAlerts ? window.nodeRedAlerts.length : 0);
+        updateAlertsButton();
+        // Initialize last displayed alerts tracking
+        window.lastDisplayedAlerts = window.nodeRedAlerts ? [...window.nodeRedAlerts] : [];
+        
+        // Backup periodic check για το badge (κάθε 5 δευτερόλεπτα)
+        setInterval(() => {
+            if (window.nodeRedAlerts && window.nodeRedAlerts.length > 0) {
+                const btn = document.getElementById('alertsButton');
+                if (btn) {
+                    const currentBadgeCount = parseInt(btn.dataset.unreadCount || 0);
+                    const actualUnreadCount = window.nodeRedAlerts.filter(a => !a.read).length;
+                    if (currentBadgeCount !== actualUnreadCount) {
+                        console.log('🔄 Periodic check: Badge out of sync, updating...');
+                        updateAlertsButton();
+                    }
+                }
+            }
+        }, 5000); // Check every 5 seconds
+    });
+    </script>
+    <script>
+        window.restartSystem = function() {
+            // Show custom modal for restart confirmation
+            var modal = document.getElementById('restartModal');
+            if (!modal) return;
+            modal.classList.add('show');
+            
+            // Cancel button
+            var cancelBtn = document.getElementById('restartCancelBtn');
+            var okBtn = document.getElementById('restartOkBtn');
+            
+            // Remove previous listeners to avoid duplicates
+            cancelBtn.onclick = function() {
+                modal.classList.remove('show');
+            };
+            
+            okBtn.onclick = function() {
+                modal.classList.remove('show');
+                // Send restart command to Node-RED for modbus-write node
+                if (window.nodeRedScope && typeof window.nodeRedScope.send === 'function') {
+                    console.log('📤 Sending restart command to Node-RED');
+                    window.nodeRedScope.send({ 
+                        topic: 'restart_inverter',
+                        payload: [2]                // Array with value 2 for modbus-write
+                    });
+                } else {
+                    console.warn('⚠️ Node-RED scope not available');
+                }
+            };
+        };
+    </script>
+</body>
+
+</html>

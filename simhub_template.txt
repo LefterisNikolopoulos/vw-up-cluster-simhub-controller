@@ -1,0 +1,81 @@
+# SimHub Custom Serial Template για VW Instrument Cluster Controller
+# Αντίγραψε αυτό το κείμενο στο SimHub > Settings > Plugins > Custom Serial Device > "Data to send"
+# Ρύθμισε Baud Rate: 115200, Port: το COM του Arduino
+
+# Οδηγίες για SimHub με VW Instrument Cluster Controller
+# Αν δεν βρίσκεις το "Arduino" plugin, χρησιμοποίησε το "Custom Protocol" ή "Custom Serial".
+
+## Βήματα στο SimHub (ανάλογα με την έκδοση):
+1. Άνοιξε το SimHub και πήγαινε στο Settings > Plugins ή στο Dash tab.
+2. Επίλεξε "Add a new device" > "Arduino" ή "Custom Serial" ή "Custom Protocol".
+   - Αν είναι "Arduino": Χρησιμοποίησε τα παρακάτω.
+   - Αν είναι "Custom Serial": Χρησιμοποίησε τα παρακάτω.
+   - Αν δεν υπάρχει, κατέβασε την τελευταία έκδοση του SimHub από simhubdash.com.
+
+3. Στο "Port", βάλε το COM port του Arduino (π.χ. COM3). Για να το βρεις, συνδέσε το Arduino και δες στο Device Manager (Windows) ή στο SimHub dropdown.
+4. Στο "Baud Rate", βάλε 115200.
+5. Στο "Data to send" ή "Protocol", βάλε το παρακάτω string (αντιγράψε το ακριβώς):
+
+v{SpeedKmh};r{RPM};Tc{WaterTemperature};To{OilTemperature};F{FuelLevel};c{FuelConsumption};t{TurnSignalState};h{HighBeamState};f{FogLightState};CC{CruiseControlState};EPC{EPCWarning};D{DoorStatus};BL{BacklightLevel};M{DisplayMessage};\n
+
+# Αφαιρέθηκαν ως σχόλια (αν τα θες πίσω, πρόσθεσέ τα στο string):
+# BW{BatteryWarning};  # Προειδοποίηση μπαταρίας
+# TP{TirePressureWarning};  # Προειδοποίηση πίεσης ελαστικών
+# DPF{DPFWarning};  # DPF προειδοποίηση
+# b{SeatbeltWarning};  # Προειδοποίηση ζώνης ασφαλείας
+
+6. Ενεργοποίησε το "Send continuously" ή βάλε interval 100ms.
+7. Πάτα "Test" ή τρέξε ένα παιχνίδι (π.χ. Assetto Corsa) για να δεις αν λειτουργεί.
+
+# Αν το SimHub δεν έχει το πεδίο "Data to send", ίσως χρειάζεσαι να χρησιμοποιήσεις το "Custom Protocol" και να ορίσεις το format χειροκίνητα.
+# Για βοήθεια, ψάξε στο SimHub forum ή documentation για "serial output to Arduino".
+
+# Επεξήγηση μεταβλητών SimHub:
+# - {SpeedKmh}: Ταχύτητα σε km/h
+# - {RPM}: Στροφές κινητήρα
+# - {WaterTemperature}: Θερμοκρασία ψυκτικού σε °C
+# - {OilTemperature}: Θερμοκρασία λαδιού σε °C
+# - {FuelLevel}: Επίπεδο καυσίμου (0-100)
+# - {FuelConsumption}: Κατανάλωση σε ml/s
+# - {TurnSignalState}: Σήματα (0=OFF, 1=LEFT, 2=RIGHT, 3=BOTH)
+# - {HighBeamState}: Υψηλά φώτα (0=OFF, 1=ON)
+# - {FogLightState}: Ομίχλη (0=OFF, 1=ON)
+# - {CruiseControlState}: Cruise Control (0=OFF, 1=ON)
+# - {BatteryWarning}: Προειδοποίηση μπαταρίας (0=OFF, 1=ON)
+# - {TirePressureWarning}: Προειδοποίηση πίεσης ελαστικών (0=OFF, 1=ON)
+# - {EPCWarning}: EPC προειδοποίηση (0=OFF, 1=ON)
+# - {DPFWarning}: DPF προειδοποίηση (0=OFF, 1=ON)
+# - {SeatbeltWarning}: Προειδοποίηση ζώνης (0=OFF, 1=ON)
+# - {DoorStatus}: Ανοιχτές πόρτες (bitfield: Bit0=FL, Bit1=FR, Bit2=RL, Bit3=RR, Bit4=Engine, Bit5=Trunk)
+# - {BacklightLevel}: Επίπεδο οπίσθιου φωτισμού (0=AUTO, 1-100=Manual)
+# - {DisplayMessage}: Μήνυμα οθόνης (0=No message, 1=Start/Stop Icon, 2=Start/Stop Error, κλπ.)
+
+# Αν κάποια μεταβλητή δεν υπάρχει στο SimHub σου, μπορείς να την αφαιρέσεις ή να την αντικαταστήσεις με σταθερή τιμή.
+# Για παράδειγμα, αν δεν έχεις {FuelConsumption}, βάλε c=0;
+# Το \n στο τέλος είναι απαραίτητο για να τερματίσει η εντολή.
+
+# Αν δεν λειτουργεί, ελέγξτε ότι το Arduino είναι συνδεδεμένο και ο κώδικας τρέχει (δείτε Serial Monitor για μηνύματα).
+
+# Επεξήγηση μεταβλητών SimHub:
+# - {SpeedKmh}: Ταχύτητα σε km/h
+# - {RPM}: Στροφές κινητήρα
+# - {WaterTemperature}: Θερμοκρασία ψυκτικού σε °C
+# - {OilTemperature}: Θερμοκρασία λαδιού σε °C
+# - {FuelLevel}: Επίπεδο καυσίμου (0-100)
+# - {FuelConsumption}: Κατανάλωση σε ml/s
+# - {TurnSignalState}: Σήματα (0=OFF, 1=LEFT, 2=RIGHT, 3=BOTH)
+# - {HighBeamState}: Υψηλά φώτα (0=OFF, 1=ON)
+# - {FogLightState}: Ομίχλη (0=OFF, 1=ON)
+# - {CruiseControlState}: Cruise Control (0=OFF, 1=ON)
+# - {BatteryWarning}: Προειδοποίηση μπαταρίας (0=OFF, 1=ON)
+# - {TirePressureWarning}: Προειδοποίηση πίεσης ελαστικών (0=OFF, 1=ON)
+# - {EPCWarning}: EPC προειδοποίηση (0=OFF, 1=ON)
+# - {DPFWarning}: DPF προειδοποίηση (0=OFF, 1=ON)
+# - {SeatbeltWarning}: Προειδοποίηση ζώνης (0=OFF, 1=ON)
+# - {DoorStatus}: Ανοιχτές πόρτες (bitfield: Bit0=FL, Bit1=FR, Bit2=RL, Bit3=RR, Bit4=Engine, Bit5=Trunk)
+# - {BacklightLevel}: Επίπεδο οπίσθιου φωτισμού (0=AUTO, 1-100=Manual)
+# - {DisplayMessage}: Μήνυμα οθόνης (0=No message, 1=Start/Stop Icon, 2=Start/Stop Error, κλπ.)
+
+# Σημείωση: Αν κάποια μεταβλητή δεν υπάρχει στο SimHub σου, μπορείς να την αφαιρέσεις ή να την αντικαταστήσεις με σταθερή τιμή.
+# Για παράδειγμα, αν δεν έχεις {FuelConsumption}, βάλε c=0;
+# Το \n στο τέλος είναι απαραίτητο για να τερματίσει η εντολή.

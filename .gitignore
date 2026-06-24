@@ -1,0 +1,24 @@
+# PlatformIO build directories
+.pio/
+
+# VS Code workspace files
+.vscode/
+
+# Python Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temporary or OS files
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+can_log.txt

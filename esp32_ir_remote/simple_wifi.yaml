@@ -1,0 +1,42 @@
+esphome:
+  name: esp32-simple-wifi
+  friendly_name: ESP32 Simple WiFi Test
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+  level: INFO
+
+# Enable API
+api:
+
+wifi:
+  ssid: "NETGEAR"
+  password: "69777098982400183"
+
+  # Enable fallback hotspot
+  ap:
+    ssid: "ESP32-Fallback"
+    password: "fallback123"
+
+captive_portal:
+
+# Simple LED switch
+switch:
+  - platform: gpio
+    name: "Test LED"
+    pin: GPIO2
+    id: led_switch
+
+# Web server for testing
+web_server:
+  port: 80
+
+# Binary sensor to test
+binary_sensor:
+  - platform: status
+    name: "ESP32 Status"
